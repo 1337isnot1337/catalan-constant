@@ -2,6 +2,7 @@ name: Verify exact certificates
 
 on:
   push:
+    branches: [main]
     paths:
       - '.github/workflows/verify.yml'
       - 'scripts/**'
@@ -28,5 +29,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Compare interval bounds with rational recurrences
+        run: python3 -m unittest discover -s scripts -p test_fast_rational_fields.py
       - name: Check all new finite inequalities
         run: python3 scripts/verify_current.py
